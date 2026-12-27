@@ -5,13 +5,21 @@ export const profile = {
   initials: "IL",
   headline: "Aspiring physician, independent researcher and self-taught developer.",
   location: "Portugal",
-  // Put your photo in public/images/ and set the path, e.g. "/images/ismael.jpg".
-  photo: "",
+  // Photo lives in public/images/. Path without a leading slash.
+  photo: "images/ismael.jpg",
+  // About, in my own voice. Each string is one paragraph.
   bio: [
-    "I am from Lisbon, Portugal, and I am preparing to study in the United States on the way to becoming a surgeon. I volunteer at Hospital de São Teotónio (ULS Viseu Dão-Lafões), in the emergency department, outpatient clinics and the oncology day hospital.",
-    "My research looks at gene editing in lung cancer: how to get CRISPR past the lung's natural defences, and how to design guide RNAs for KRAS G12C. I publish as an independent researcher.",
-    "I also build software for real problems I see around me, from wildfires in the Serra da Estrela to people who cannot speak. SOS Mais, my emergency app, is live on Google Play.",
+    "I'm from Lisbon, and part of me lives in a small village in the Serra da Estrela, where my family is from. At school I was never the student teachers pointed to, and I finished at almost 19 without a plan.",
+    "Then a friend who had just started medicine began calling me twice a week. He told me about anatomy, neurology, the exams he failed and the things that scared him. Somewhere in those calls I got curious, and I started learning on my own, one course at a time, just because I wanted to know more.",
+    "That curiosity became a plan: study in the United States, become a doctor, and come back home to practise. My rule is simple. I don't fully believe I can do it, but I do it anyway and see what happens.",
   ],
+  // Second sign: who I am outside the CV.
+  outside: [
+    "I've been in the pool every week since I was four, and I've played the violin for almost three years.",
+    "As a teenager I went to watch and photograph the summer wildfires near my family's village. That memory later became the idea for SOS Mais. I like finding a real problem close to me and building something for it.",
+    "The hospital surprised me most: I walked in thinking doctors were untouchable and found people who were warm, funny and happy to explain.",
+  ],
+
   email: "Ismaellourenco227@gmail.com",
   // Set to "/cv.pdf" once you place your CV at public/cv.pdf.
   cv: "",

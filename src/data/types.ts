@@ -10,6 +10,8 @@ export type Paper = {
   summary: string;
   abstract?: string;
   highlight?: string;
+  details?: string[];
+  cite?: string;
   links?: Link[];
 };
 
@@ -55,3 +57,6 @@ export type Award = {
   year: string;
   detail?: string;
 };
+
+export type SkillGroup = { group: string; skills: string[] };
+export type Language = { name: string; level: string };

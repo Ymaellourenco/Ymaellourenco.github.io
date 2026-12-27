@@ -1,8 +1,9 @@
+import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { profile } from "./data/profile";
 import { research } from "./data/research";
 import { projects } from "./data/projects";
-import { awards, education, experience } from "./data/experience";
+import { awards, education, experience, languages, skills } from "./data/experience";
 import { certificates } from "./data/certificates";
 import { BelemTower, BulbArrow, DnaOrb, Ecg, HeartMascot, Planet, Rocket, SosPhone, Sparkle, Swirls } from "./components/Art";
 import { Parallax, Reveal, usePageScroll } from "./components/Motion";
@@ -16,6 +17,7 @@ const nav = [
   ["research", "research"],
   ["projects", "projects"],
   ["experience", "experience"],
+  ["skills", "skills"],
   ["certificates", "certificates"],
 ] as const;
 
@@ -83,10 +85,6 @@ function Hero() {
         </motion.div>
       </motion.div>
 
-      <a href="#about" className="scroll-cue" aria-label="Scroll down">
-        <span>scroll</span>
-        <i />
-      </a>
     </section>
   );
 }
@@ -104,14 +102,21 @@ function About() {
         </Reveal>
         <Reveal className="about-a" delay={0.1}>
           <Sign tilt={-2} className="float-a">
-            <h2 className="sign-title">About</h2>
-            <p>{profile.bio[0]}</p>
-            <p>{profile.bio[1]}</p>
+            {profile.photo && (
+              <img className="about-photo" src={`${import.meta.env.BASE_URL}${profile.photo}`} alt={profile.name} width={140} height={140} />
+            )}
+            <h2 className="sign-title">Hi, I'm Ismael</h2>
+            {profile.bio.map((p) => (
+              <p key={p.slice(0, 24)}>{p}</p>
+            ))}
           </Sign>
         </Reveal>
         <Reveal className="about-b" delay={0.2}>
           <Sign tilt={2} className="float-c">
-            <p>{profile.bio[2]}</p>
+            <h2 className="sign-title">Outside the CV</h2>
+            {profile.outside.map((p) => (
+              <p key={p.slice(0, 24)}>{p}</p>
+            ))}
             <div className="sign-links">
               <a href={`mailto:${profile.email}`}>{profile.email}</a>
               {profile.links.map((l) => (
@@ -139,8 +144,8 @@ function Stats() {
     { n: String(projects.length), l: "projects", cls: "st2", tilt: 3 },
     { n: "4th", l: "of 50+ at a research symposium", cls: "st3", tilt: -2, big: true },
     { n: String(certificates.length), l: "certificates", cls: "st4", tilt: 2, big: true },
-    { n: "120h", l: "UN volunteering", cls: "st5", tilt: 4 },
-    { n: "20/20", l: "life support exam", cls: "st6", tilt: -3 },
+    { n: "3 yrs", l: "playing the violin", cls: "st5", tilt: 4 },
+    { n: "700", l: "people at my largest talk", cls: "st6", tilt: -3 },
   ];
   return (
     <section className="stats">
@@ -150,8 +155,8 @@ function Stats() {
           <div className="monitor float-b">
             <div className="monitor-screen">
               <Ecg className="monitor-ecg" />
-              <p>Hospital volunteer</p>
-              <span>emergency · outpatients · oncology</span>
+              <p>Future doctor</p>
+              <span>in progress · since the day I got curious</span>
             </div>
           </div>
         </Reveal>
@@ -212,8 +217,15 @@ function Research() {
               <h3>{r.title}</h3>
               <p className="card-venue">{r.venue}</p>
               <p>{r.summary}</p>
+              {r.details && (
+                <ul className="card-list">
+                  {r.details.map((d) => (
+                    <li key={d}>{d}</li>
+                  ))}
+                </ul>
+              )}
               {r.highlight && <p className="card-hl">★ {r.highlight}</p>}
-              {(r.abstract || r.links?.length) && (
+              {(r.abstract || r.links?.length || r.cite) && (
                 <div className="card-actions">
                   {r.abstract && (
                     <details>
@@ -226,11 +238,70 @@ function Research() {
                       {l.label} ↗
                     </a>
                   ))}
+                  {r.cite && <CopyCite text={r.cite} />}
                 </div>
               )}
             </article>
           </Reveal>
         ))}
+      </div>
+    </section>
+  );
+}
+
+function CopyCite({ text }: { text: string }) {
+  const [done, setDone] = useState(false);
+  return (
+    <button
+      className="btn ghost-btn"
+      onClick={() => {
+        navigator.clipboard?.writeText(text).then(
+          () => {
+            setDone(true);
+            setTimeout(() => setDone(false), 1800);
+          },
+          () => setDone(false),
+        );
+      }}
+    >
+      {done ? "Copied ✓" : "Copy citation"}
+    </button>
+  );
+}
+
+function Skills() {
+  return (
+    <section className="skills" id="skills">
+      <Doodles seed={11} />
+      <Heading sub="Each one backed by work on this page">Skills</Heading>
+      <div className="skill-groups">
+        {skills.map((g, gi) => (
+          <Reveal key={g.group} delay={gi * 0.06}>
+            <div className="skill-group">
+              <h3>{g.group}</h3>
+              <ul>
+                {g.skills.map((sk, i) => (
+                  <li key={sk} className={`float-${"abc"[i % 3]}`} style={{ animationDelay: `${-i * 0.4}s` }}>
+                    {sk}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
+        ))}
+        <Reveal delay={0.3}>
+          <Sign tilt={-1.5} className="lang-sign">
+            <h3 className="sign-title">Languages</h3>
+            <ul className="langs">
+              {languages.map((l) => (
+                <li key={l.name}>
+                  <b>{l.name}</b>
+                  <span>{l.level}</span>
+                </li>
+              ))}
+            </ul>
+          </Sign>
+        </Reveal>
       </div>
     </section>
   );
@@ -446,6 +517,7 @@ export default function App() {
         <Projects />
         <Experience />
         <Awards />
+        <Skills />
         <CertSection />
       </main>
       <Footer />

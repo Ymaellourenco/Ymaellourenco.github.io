@@ -41,7 +41,7 @@ export const areas: Area[] = [
     section: "experience",
     items: [
       { label: "Basic Life Support with AED (SBV-DAE)", sub: "INEM model, score 20/20" },
-      { label: "Volunteer First Aider", sub: exp("Volunteer First Aider")?.period },
+      { label: "First Aid Attendant", sub: `Large events, ${exp("First Aid Attendant")?.period}` },
       { label: "SOS Mais", sub: "Emergency app, live on Google Play" },
       ...byCat("Medicine & Emergency").filter((c) => /EMT|Emergencies|Psychological/.test(c.label)),
     ],
@@ -55,8 +55,8 @@ export const areas: Area[] = [
     blurb: "Hospital volunteering and shadowing physicians.",
     section: "experience",
     items: [
-      { label: "Hospital Volunteer", sub: "Hospital de São Teotónio, since Aug 2026" },
-      { label: "Virtual shadowing", sub: "Stanford, Harvard Medical School, Dana-Farber, UCSF, Johns Hopkins and more" },
+      { label: "Hospital Volunteer", sub: "Hospital de São Teotónio, 380+ hours since Aug 2026" },
+      { label: "Shadowing", sub: "31 certified hours virtual with Stanford, Harvard Medical School, Dana-Farber, UCSF, Johns Hopkins and more, plus in person in Viseu" },
       { label: "Future M.D.s+ in STEM Program", sub: "MedSTEMPowered, selected from 300+" },
     ],
   },
@@ -81,7 +81,8 @@ export const areas: Area[] = [
     items: [
       { label: "UN Online Volunteer", sub: "UN-Habitat Myanmar, 120 hours" },
       { label: "Câmara Municipal de Viseu", sub: "Accompanying visually impaired visitors" },
-      { label: "Construction Site Assistant", sub: "Volunteer, Oct 2025 to Apr 2026" },
+      { label: "Public Speaker", sub: "Community association since 2020, talks to audiences of about 700" },
+      { label: "Construction Assistant", sub: "Volunteer, Oct 2025 to Apr 2026" },
     ],
   },
   {
