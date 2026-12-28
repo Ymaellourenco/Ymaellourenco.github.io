@@ -86,8 +86,10 @@ section { position: relative; padding: clamp(80px, 11vw, 150px) clamp(16px, 4vw,
 .hero-planet2 { position: absolute; right: 8%; bottom: 6%; width: clamp(90px, 10vw, 150px); z-index: 1; }
 .hero-sign-wrap { position: relative; z-index: 3; width: min(640px, 82vw); margin-top: 40px; }
 .hero-sign .sign-panel { text-align: center; padding: clamp(26px, 4vw, 46px) clamp(18px, 3vw, 40px); }
-.hero h1 { font-family: var(--display); color: var(--red); line-height: .95; text-shadow: 4px 4px 0 var(--ink); }
-.hero h1 span { display: block; font-size: clamp(40px, 8.2vw, 92px); }
+.hero h1 { font-family: "Titan One", var(--display); color: var(--red); line-height: 1; letter-spacing: .01em; text-shadow: 4px 4px 0 var(--ink), 2px 2px 0 var(--ink); -webkit-text-stroke: 1.5px var(--ink); paint-order: stroke fill; }
+.hero h1 span { display: block; font-size: clamp(44px, 8.6vw, 100px); }
+.hero h1 span:first-child { rotate: -2deg; }
+.hero h1 span + span { rotate: 1deg; }
 .hero h1 span + span { color: #1d8a4e; }
 .hero-mono { font: 600 clamp(13px, 1.6vw, 18px) var(--mono); letter-spacing: .04em; margin-top: 16px; }
 .hero-spike { display: flex; flex-direction: column; align-items: center; margin-top: -4px; }
